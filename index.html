@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HERÓI 17</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 2rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      background: #111;
+      border: 3px solid #0f0;
+      border-radius: 15px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 0 20px #0f040;
+    }
+    h1 {
+      color: #0f0;
+      text-shadow: 0 0 10px #0f0;
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+    }
+    p {
+      margin: 1.5rem 0;
+      line-height: 1.7;
+      min-height: 50px;
+    }
+    button {
+      background: #000;
+      color: #0f0;
+      border: 2px solid #0f0;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      width: 100%;
+      font: bold 1rem 'Courier New';
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0f0;
+      color: #000;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="inicio" class="screen">
+      <h1>HERÓI 17</h1>
+      <p>Bem-vindo, herói de 17 anos. Dia 3 de novembro é seu dia. Pronto pra virar lenda?</p>
+      <button onclick="clique(); ir('jogo')">INICIAR</button>
+    </div>
+
+    <div id="jogo" class="screen hidden">
+      <h1>ESCOLHA</h1>
+      <p>Você tá na frente de um dragão. O que faz?</p>
+      <button onclick="clique(); ir('luta')">LUTAR</button>
+      <button onclick="clique(); ir('fuga')">FUGIR</button>
+    </div>
+
+    <div id="luta" class="screen hidden">
+      <h1>VOCE GANHOU!</h1>
+      <p>Você derrotou o dragão com coragem. Agora é um homem de verdade.</p>
+      <button onclick="clique(); ir('inicio')">JOGAR DE NOVO</button>
+    </div>
+
+    <div id="fuga" class="screen hidden">
+      <h1>VOCE FUGIU</h1>
+      <p>Mas tá vivo. E isso também é ser esperto. Tenta de novo?</p>
+      <button onclick="clique(); ir('inicio')">JOGAR DE NOVO</button>
+    </div>
+  </div>
+
+  <!-- SOM DE CLIQUE -->
+  <audio id="click-sound">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwF
+    " type="audio/wav">
+  </audio>
+
+  <!-- MÚSICA DE SUSPENSE (15s loop) -->
+  <audio id="bg-music" loop>
+    <source src="data:audio/mp3;base64,/+MYxAAAAANIAAAAAExBTU0AAAA8AAAA/+MYxAAAAANIAAAAAExBTU0AAAA8AAAA/+MYxAAAAANIAAAAAExBTU0AAAA8AAAA/+MYxAAAAANIAAAAAExBTU0AAAA8AAAA
+    " type="audio/mp3">
+  </audio>
+
+  <script>
+    // Sons
+    const click = document.getElementById('click-sound');
+    const bg = document.getElementById('bg-music');
+
+    // Toca clique
+    function clique() {
+      click.currentTime = 0;
+      click.play().catch(() => {});
+    }
+
+    // Toca música de fundo (só quando o usuário interage)
+    function iniciarSom() {
+      bg.volume = 0.3;
+      bg.play().catch(() => {});
+      document.removeEventListener('click', iniciarSom);
+      document.removeEventListener('touchstart', iniciarSom);
+    }
+
+    // Espera o usuário clicar pra tocar (regra do navegador)
+    document.addEventListener('click', iniciarSom);
+    document.addEventListener('touchstart', iniciarSom);
+
+    // Mudar tela
+    function ir(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    // Iniciar música ao carregar (se já interagiu)
+    window.onload = () => {
+      if (document.documentElement.dataset.interacted) {
+        bg.play().catch(() => {});
+      }
+    };
+  </script>
+</body>
+</html>
